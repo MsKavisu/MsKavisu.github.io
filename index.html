@@ -1,202 +1,755 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tabitha Kavisu — Data Analyst &amp; Storyteller</title>
+<meta name="description" content="Tabitha Kavisu turns scattered business numbers into clear stories that help sales, operations, HR and leadership teams make better decisions, faster." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%238052ff' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --void:#000000;
+    --panel:#0b0b0e;
+    --panel-2:#101014;
+    --ink:#ffffff;
+    --ink-2:#bdbdbd;
+    --ink-3:#9a9a9a;
+    --ink-4:#5c5c60;
+    --iris:#8052ff;
+    --iris-soft:#a78bff;
+    --saffron:#ffb829;
+    --verdant:#15846e;
+    --chart-violet:#8052ff;
+    --chart-amber:#bf8420;
+    --chart-teal:#0a8c7f;
+    --line:rgba(255,255,255,.08);
+    --max:1280px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:200;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--iris);color:#fff}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  em{font-style:normal;color:var(--saffron)}
+  strong{font-weight:500;color:var(--ink)}
 
-<html>
-	<head>
-		<title>Data Analyst | Business Analyst</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+  /* ---------- nav ---------- */
+  nav.top{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(0,0,0,.72);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+  .brand b{color:var(--iris);font-weight:700}
+  .navlinks{display:flex;gap:34px;align-items:center}
+  .navlinks a{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);transition:color .25s}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a.cta{
+    color:#fff;background:var(--iris);padding:11px 22px;border-radius:22.5px;transition:background .25s,transform .25s;
+  }
+  .navlinks a.cta:hover{background:#6d3df7;transform:translateY(-1px)}
+  @media(max-width:760px){.navlinks a:not(.cta){display:none}}
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+  /* ---------- hero ---------- */
+  header.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+  #stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-inner{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:80px}
+  .eyebrow{
+    font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
+    display:flex;align-items:center;gap:12px;margin-bottom:34px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--iris)}
+  h1{
+    font-weight:400;
+    font-size:clamp(40px,8.2vw,80px);
+    line-height:1.02;
+    letter-spacing:-0.04em;
+    max-width:14ch;
+  }
+  h1 .hl{color:var(--iris-soft)}
+  .hero-sub{
+    margin-top:38px;max-width:560px;font-size:19px;color:var(--ink-2);
+  }
+  .hero-actions{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    padding:16px 30px;border-radius:22.5px;transition:all .25s;
+  }
+  .btn.primary{background:var(--iris);color:#fff}
+  .btn.primary:hover{background:#6d3df7;transform:translateY(-2px)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.22);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--iris);color:var(--iris-soft)}
+  .hero-domains{
+    margin-top:84px;display:flex;gap:14px 34px;flex-wrap:wrap;
+    font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4);
+  }
+  .hero-domains span{display:flex;align-items:center;gap:10px}
+  .hero-domains i{width:6px;height:6px;border-radius:50%;background:var(--iris);display:inline-block}
+  .hero-domains span:nth-child(2) i{background:var(--chart-teal)}
+  .hero-domains span:nth-child(3) i{background:var(--saffron)}
+  .hero-domains span:nth-child(4) i{background:var(--iris-soft)}
+  .hero-domains span:nth-child(5) i{background:var(--chart-teal)}
+  .morph-caption{
+    position:absolute;z-index:1;width:320px;text-align:center;pointer-events:none;
+    font-weight:600;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);
+    opacity:0;display:none;
+  }
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">DATA ANALYST | Business Analyst</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+  /* ---------- sections ---------- */
+  section{padding:120px 0}
+  .kicker{
+    font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--iris-soft);
+    display:flex;align-items:center;gap:12px;margin-bottom:26px;
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:var(--iris)}
+  h2{
+    font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.08;letter-spacing:-0.035em;max-width:18ch;
+  }
+  .lede{margin-top:26px;max-width:640px;font-size:19px;color:var(--ink-2)}
 
-				<!-- Menu -->
-					<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-								<li><a href="index.html">Home</a></li>
-								<li><a href="experience.html">Experience</a></li>
-								
-								<li><a href="#projects">Projects</a></li>
-								<li><a href="#footer">Contact</a></li>
-							</ul>
-							<a href="#" class="close">Close</a>
-						</div>
-					</nav>
+  /* ---------- approach ---------- */
+  .steps{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px 48px}
+  .step .num{
+    font-weight:200;font-size:60px;letter-spacing:-0.04em;color:var(--ink-4);line-height:1;
+  }
+  .step .num b{color:var(--iris);font-weight:400}
+  .step h3{margin-top:22px;font-weight:500;font-size:21px;letter-spacing:-0.01em}
+  .step p{margin-top:14px;font-size:16px;color:var(--ink-3)}
+  @media(max-width:900px){.steps{grid-template-columns:1fr;gap:48px}}
 
-				<!-- Banner -->
-					<section id="banner">
-						<div class="inner">
-							<div class="logo"><span class="icon fa-gem"></span></div>
-							<h2>Hi, I'm Tabitha Kavisu</h2>
-							<h3>With SQL, Power BI, and Excel as my toolkit, I unlock the full potential of your data. As a Data Analyst, I transform confusion into clarity and data chaos into actionable insights.</h3>
-							<h3 class="major"></h3>
-						    <a href="#one" class="special">Let's Explore More!</a>
-						</div>
-					</section>
+  /* ---------- work ---------- */
+  .domain{margin-top:90px}
+  .domain-head{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .domain-head h3{font-weight:400;font-size:26px;letter-spacing:-0.02em}
+  .domain-head span{font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4)}
+  .cards{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:56px 48px}
+  .cards.solo{grid-template-columns:1fr;max-width:640px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column}
+  .card .viz{
+    background:var(--panel);border-radius:18px;padding:26px;
+    transition:transform .35s ease, background .35s ease;
+  }
+  .card:hover .viz{transform:translateY(-4px);background:var(--panel-2)}
+  .card .viz svg{width:100%;height:auto;display:block}
+  .viz.shot{padding:14px 14px 12px}
+  .viz.shot img{width:100%;border-radius:10px;cursor:zoom-in}
+  .shotcap{
+    margin-top:12px;text-align:center;
+    font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-4);
+  }
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.93);
+    display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+  .card .meta{
+    margin-top:24px;display:flex;align-items:center;gap:12px;
+    font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4);
+  }
+  .card .meta .no{color:var(--iris-soft)}
+  .card h4{margin-top:12px;font-weight:500;font-size:23px;letter-spacing:-0.015em;line-height:1.25}
+  .card p.problem{margin-top:14px;font-size:16px;color:var(--ink-3)}
+  .card p.outcome{
+    margin-top:16px;font-size:16px;color:var(--ink-2);
+    border-left:2px solid var(--iris);padding-left:16px;
+  }
+  .card p.outcome b{font-weight:500;color:var(--saffron)}
+  .chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .chips span{
+    font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);border:1px solid var(--line);border-radius:22.5px;padding:6px 13px;
+  }
 
-				<!-- Wrapper -->
-					<section id="wrapper">
+  /* ---------- promise ---------- */
+  .promises{margin-top:70px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+  .promise{padding:34px 0;border-bottom:1px solid var(--line)}
+  .promise h3{font-weight:500;font-size:20px;letter-spacing:-0.01em;display:flex;gap:16px;align-items:baseline}
+  .promise h3 span{color:var(--iris);font-weight:400;font-size:15px}
+  .promise p{margin-top:12px;font-size:16px;color:var(--ink-3);padding-left:34px}
+  @media(max-width:900px){.promises{grid-template-columns:1fr}}
 
-						<!-- One -->
-							<section id="one" class="wrapper spotlight style1">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/Tabitha Kavisu.jpeg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">About Me</h2>
-										<p> 
-											I'm an Economics and Statistics graduate with expertise in data analysis, proficient in Excel, SQL, and Power
-											BI, and CPA Part 1 certified. Experienced as a parts ordering analyst, leveraging data insights to drive
-											strategic decision-making, market research, and operational efficiency. Skilled in statistical modeling and
-											eager to contribute analytical expertise in a collaborative team environment to support organizational
-											goals.
-										</p>
-										<h3 class="major"><h3>
-										<p></p>
-										<a href="#two" class="special">Nah! Let's talk about experience</a>
-									</div>
-								</div>
-							</section>
+  /* ---------- about ---------- */
+  .about-grid{margin-top:70px;display:grid;grid-template-columns:380px 1fr;gap:72px;align-items:start}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px}}
+  .portrait{position:relative}
+  .portrait img{border-radius:18px;filter:grayscale(28%);width:100%}
+  .portrait::after{
+    content:"";position:absolute;inset:0;border-radius:18px;
+    background:linear-gradient(160deg,rgba(128,82,255,.16),transparent 55%);
+  }
+  .about-copy p{color:var(--ink-2);margin-bottom:22px}
+  .about-facts{margin-top:34px;display:flex;flex-direction:column;gap:0}
+  .fact{display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+  .fact b{font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);min-width:130px;padding-top:2px}
+  .fact span{color:var(--ink-2)}
 
-						<!-- Two -->
-							<section id="two" class="wrapper alt spotlight style2">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/Tabitha Kavisu.jpeg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Experience</h2>
-										<p>
-											My expertise lies in transforming data into actionable insights, 
-											streamlining processes, and fostering collaboration to achieve business 
-											goals. With a proven ability to drive efficiency, reduce costs, and enhance 
-											customer satisfaction, I am a results-oriented Data/Business Analyst 
-											committed to delivering measurable impact. 
-										</p>
-										<h3 class="major"><h3>
-										<p></p>
-										<a href="experience.html" class="special">View track record</a>
-										<a href="#projects" class="special">My Projects</a>
-									</div>
-								</div>
-							</section>
+  /* ---------- contact ---------- */
+  footer{padding:130px 0 60px;position:relative;overflow:hidden}
+  footer h2{max-width:20ch}
+  .contact-actions{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+  .contact-links{margin-top:70px;display:flex;gap:14px 40px;flex-wrap:wrap;font-size:15px;color:var(--ink-3)}
+  .contact-links a{border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  .contact-links a:hover{color:var(--iris-soft);border-color:var(--iris-soft)}
+  .foot-note{margin-top:80px;padding-top:26px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-weight:500;font-size:12px;letter-spacing:.1em;color:var(--ink-4)}
 
-						<!-- projects -->
-							<section id="projects" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Projects</h2>
-									<p>Every dataset tells a story. Let's dive and discover how I bring data to life!</p>
-									<section class="features">
-										<article>
-											<a href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%201" class="image"><img src="images/Project 1.1.jpeg" alt="Project 1.1" /></a>
-											<h3 class="major">Project 1</h3>
-											<h4>GLOBALMART SALES PERFORMANCE ANALYSIS CAPSTONE PROJECT || POWER BI</h4>
-											<p></p>
-											<a target="_blank" href="https://drive.google.com/file/d/1_hccTb61ywncxRziSBWAbdmG8f3qsM1h/view?usp=drive_link" class="special">Explore Project Report</a>
-											<a target="_blank" href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%201" class="special">Go to my Github!!</a>
-										</article>
-										<article>
-											<a href="https://docs.google.com/spreadsheets/d/1cDt5iFNAfOc1v7lbGPCnTy93q7HvdROZ/edit?usp=drive_link&ouid=114236964744785350070&rtpof=true&sd=true" class="image"><img src="images/Project 2.1.jpeg" alt="Project 2.1" /></a>
-											<h3 class="major">Project 2</h3>
-											<h4>Road Accidents Analysis || EXCEL</h4>
-											<p> </p>
-											<a target="_blank" href="https://docs.google.com/spreadsheets/d/1cDt5iFNAfOc1v7lbGPCnTy93q7HvdROZ/edit?usp=drive_link&ouid=114236964744785350070&rtpof=true&sd=true" class="special">View Project Link!!</a>
-										</article>
-										<article>
-											<a href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%203" class="image"><img src="images/Project 3.1.jpeg" alt="" /></a>
-											<h3 class="major">Project 3</h3>
-											<h4>Sales and Profit Perfomance || EXCEL</h4>
-											<p></p>
-											<a target="_blank" href="https://drive.google.com/file/d/18gjq_MAjx9dN8eWWVA1iMa5QeQ4N1Rx2/view?usp=drive_link" class="special">Explore Project Report</a>
-											<a target="_blank" href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%203" class="special">Go to my Github!!</a>
-										</article>
-									</section>
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
 
-									<h2 class="major">Guided Projects</h2>
-									
-									<section class="features">
-										<article>
-											<a target="_blank" href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%204" class="image"><img src="images/Project 4.1.jpeg" alt="Project 2.1" /></a>
-											
-											<h3>Hospital Emergency Room Dashboard  ||  POWER BI</h3>
-											<p></p>
-											<a target="_blank" href="https://github.com/MsKavisu/PortFolio-Files/tree/main/Project%204" class="special">Go to my Github!!</a>
-										</article>
-									</section>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Tabitha <b>Kavisu</b></a>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#approach">How I work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
 
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="morph-caption" id="morphCaption" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Data analyst · Business intelligence · Nairobi, Kenya</p>
+    <h1>Your numbers already know the answer. <span class="hl">I make them say it.</span></h1>
+    <p class="hero-sub">
+      I'm Tabitha Kavisu. I take the numbers a business produces every day — sales, stock,
+      people, market — and turn them into clear stories that tell leaders
+      <strong>what is working, what is quietly going wrong, and what to do next.</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="#contact">Start a conversation</a>
+    </div>
+    <div class="hero-domains" aria-label="Areas of work">
+      <span><i></i>Sales</span>
+      <span><i></i>Supply chain</span>
+      <span><i></i>Service</span>
+      <span><i></i>People</span>
+      <span><i></i>Markets</span>
+    </div>
+  </div>
+</header>
 
-									<h2 class="major">Favourite Case Studies</h2>
-									
-									<section class="features">
-										
-										<article>
-											<a target="_blank" href="https://www.kaggle.com/datasets/felixzhao/productdemandforecasting" class="image"><img src="images/Case Study 1.1.jpg" alt="Case Study 1.1" /></a>
-											
-											<h3>Forecasts for Product Demand</h3>
-											<p></p>
-											<a target="_blank" href="https://www.kaggle.com/datasets/felixzhao/productdemandforecasting" class="special">Explore Case Study</a>
-										</article>
-										
-										<article>
-											<a target="_blank" href="https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python" class="image"><img src="images/Case Stuidy 2.1.jpg" alt="Case Study 2.1" /></a>
-											
-											<h3>Mall Customer Segmentation Data</h3>
-											<p></p>
-											<a target="_blank" href="https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python" class="special">Explore Case Study</a>
-										</article>
-										
-									</section>
+<section id="approach">
+  <div class="wrap">
+    <p class="kicker reveal">How I work</p>
+    <h2 class="reveal">Every project starts with a decision, not a dataset.</h2>
+    <p class="lede reveal">
+      A report nobody acts on is just decoration. So before I touch any data, I ask one question:
+      <em>what decision is this meant to help you make?</em> Everything I build is shaped around that answer.
+    </p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num"><b>01</b></div>
+        <h3>Understand the decision</h3>
+        <p>I sit with the people who will actually use the numbers — sales managers, HR, executives — and learn what they're trying to decide, and what's been getting in the way.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num"><b>02</b></div>
+        <h3>Build one version of the truth</h3>
+        <p>I bring the scattered spreadsheets and systems together into a single reliable picture, so meetings stop being arguments about whose figures are right.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num"><b>03</b></div>
+        <h3>Tell the story so people act</h3>
+        <p>The result reads like an answer, not a puzzle: what happened, why it matters, and where to focus — clear enough to grasp in the first thirty seconds of a meeting.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-								</div>
-							</section>
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker reveal">Selected work</p>
+    <h2 class="reveal">Nine projects. One thread: numbers that changed what people did next.</h2>
+    <p class="lede reveal">
+      Built across sales, operations, HR and market intelligence for an automotive
+      &amp; equipment business. Screens are anonymised — the stories are real.
+    </p>
 
-					</section>
+    <!-- ========== SALES & MONEY ========== -->
+    <div class="domain">
+      <div class="domain-head reveal"><h3>Sales &amp; money</h3><span>Where revenue and profit really come from</span></div>
+      <div class="cards">
 
-				<!-- Footer -->
-				<section id="footer">
-					<div class="inner">
-						<h2 class="major">Get in touch</h2>
-						<p>Let's chat!</p>
-						<ul class="contact">
-							<li class="icon solid fa-home">
-								Nairobi, Kenya
-								<br />
-							</li>
-							
-							<li class="icon solid fa-envelope">
-								<a target="_blank" href="mailto:tabitha.kavisu@outlook.com">tabitha.kavisu@outlook.com</a>
-							</li>
-							<li class="icon brands fa-github">
-								<a target="_blank" href="https://github.com/MsKavisu">github.com/MsKavisu</a>
-							</li>
-							<li class="icon brands fa-linkedin-in"><a target="_blank" href="https://www.linkedin.com/in/tabitha-kavisu-5a77b420b/">linkedin.com/in/tabitha-kavisu-5a77b420b/</a></li>
-							
-						</ul>
-						<ul class="copyright">
-							<li>&copy; Portfolio. All rights reserved.</li>
-						</ul>
-					</div>
-				</section>
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 1.png" alt="Daily sales activity dashboard: leads, calls, visits and quotations flowing through the funnel from first contact to closed order" loading="lazy" />
+            <p class="shotcap">First hello&#160;&#160;&#8594;&#160;&#160;signed order</p>
+          </div>
+          <p class="meta"><span class="no">01</span><span>Sales · CRM</span></p>
+          <h4>Turning busy sales days into closed deals</h4>
+          <p class="problem">Managers could see their teams were busy — calls, visits, quotes — but not whether any of that effort was becoming sales, or where interested customers were slipping away.</p>
+          <p class="outcome">Now every customer journey is visible from first hello to signed order. <b>Managers coach the right person at the right moment, and promising deals stop quietly going cold.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
 
-			</div>
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 2.png" alt="Parts sales monthly report: revenue, gross profit, margin and budget achievement by brand and location" loading="lazy" />
+            <p class="shotcap">Sales vs the plan, branch by branch</p>
+          </div>
+          <p class="meta"><span class="no">02</span><span>Sales · Profitability</span></p>
+          <h4>Finding where the profit really comes from</h4>
+          <p class="problem">Headline sales looked healthy, but leadership couldn't tell which products and branches were actually making money — and which were quietly losing it.</p>
+          <p class="outcome">One monthly view now shows sales, profit and progress against plan, side by side. <b>Leadership stopped celebrating totals and started fixing the specific places falling short.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 3.png" alt="Executive snapshot: total units against last year and budget, performance by brand and location, sales team metrics and trends" loading="lazy" />
+            <p class="shotcap">The business, at a glance</p>
+          </div>
+          <p class="meta"><span class="no">03</span><span>Executive reporting</span></p>
+          <h4>The whole business on one page</h4>
+          <p class="problem">Executives were piecing performance together from different reports that didn't agree, and meetings were spent asking questions instead of making decisions.</p>
+          <p class="outcome">A single snapshot shows every team, branch and target at a glance. <b>Leaders walk into Monday meetings already knowing where to press — with answers, not questions.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
 
-	</body>
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 4.png" alt="Sales forecasting dashboard: five years of monthly unit sales with a forward-looking forecast range" loading="lazy" />
+            <p class="shotcap">Where sales are heading next</p>
+          </div>
+          <p class="meta"><span class="no">04</span><span>Forecasting</span></p>
+          <h4>Seeing next quarter before it happens</h4>
+          <p class="problem">Reporting only described the past. By the time a slow month showed up in the figures, it was too late to do anything about it.</p>
+          <p class="outcome">Five years of history now feeds a forward view of where sales are heading. <b>Planning happens before the gap opens — not after it shows up in the results.</b></p>
+          <div class="chips"><span>Power BI</span><span>Forecasting</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ========== OPERATIONS ========== -->
+    <div class="domain">
+      <div class="domain-head reveal"><h3>Operations</h3><span>Catching problems while they're still cheap</span></div>
+      <div class="cards">
+
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 5.png" alt="Supply chain control dashboard tracking every vehicle from VIN creation through transit, port, assembly and inspection to ready for sale, with days in stage against targets" loading="lazy" />
+            <p class="shotcap">Factory&#160;&#160;&#8594;&#160;&#160;port&#160;&#160;&#8594;&#160;&#160;showroom</p>
+          </div>
+          <p class="meta"><span class="no">05</span><span>Supply chain</span></p>
+          <h4>Catching delayed vehicles before they cost money</h4>
+          <p class="problem">Vehicles pass through many hands between factory and showroom. Units would sit stuck at a stage for weeks — tying up money — and nobody noticed until a customer was waiting.</p>
+          <p class="outcome">Every vehicle's journey is now tracked against how long each stage should take. <b>Stuck stock gets flagged and rescued in days, instead of being discovered months later.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 6.png" alt="Service dashboard: workshop throughput, revenue and gross profit compared with last year, by brand, branch and month" loading="lazy" />
+            <p class="shotcap">This year vs last, by workshop</p>
+          </div>
+          <p class="meta"><span class="no">06</span><span>Service · Workshops</span></p>
+          <h4>One honest view of the workshops' health</h4>
+          <p class="problem">Service managers ran busy workshops across several locations, but couldn't easily compare how each one was doing — in output and in money — across brands and branches.</p>
+          <p class="outcome">Workload, revenue and profit now sit in one view, compared to last year. <b>Underperformance surfaces the week it happens, not at the end of the year when it's history.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ========== PEOPLE ========== -->
+    <div class="domain">
+      <div class="domain-head reveal"><h3>People</h3><span>The workforce behind the numbers</span></div>
+      <div class="cards">
+
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 7.png" alt="HR overview dashboard: headcount, new entrants and exits, gender split, divisions, job categories and leave utilisation" loading="lazy" />
+            <p class="shotcap">Who we are · who shows up</p>
+          </div>
+          <p class="meta"><span class="no">07</span><span>HR · Workforce</span></p>
+          <h4>Understanding the people behind the payroll</h4>
+          <p class="problem">HR knew the headcount, but not the shape of the workforce — who is joining and leaving, how teams are balanced, and where attendance is slipping.</p>
+          <p class="outcome">One view now covers the whole workforce, from team make-up to daily attendance. <b>HR spots the departments drifting off track early enough to have the conversation that fixes it.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 8.png" alt="Annual leave summary dashboard: leave liability, utilisation rate against target, balances by department and by person" loading="lazy" />
+            <p class="shotcap">Leave taken vs leave piling up</p>
+          </div>
+          <p class="meta"><span class="no">08</span><span>HR · Leave planning</span></p>
+          <h4>Turning unused leave from a hidden cost into a plan</h4>
+          <p class="problem">Untaken leave piles up quietly — a real financial liability on the books, and a sign of people never getting a break. Nobody could see how big it was getting, or where.</p>
+          <p class="outcome">Balances and usage are now visible per team and per person, month by month. <b>The liability shrinks on purpose, people actually rest, and the year-end scramble disappears.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ========== MARKET ========== -->
+    <div class="domain">
+      <div class="domain-head reveal"><h3>Market</h3><span>The world outside the company's walls</span></div>
+      <div class="cards solo">
+
+        <article class="card reveal">
+          <div class="viz shot">
+            <img src="images/Project 9.png" alt="Market intelligence dashboard: total market units, market share, top brands by segment and twelve-month rolling share trend" loading="lazy" />
+            <p class="shotcap">Market share, month by month</p>
+          </div>
+          <p class="meta"><span class="no">09</span><span>Market intelligence</span></p>
+          <h4>Knowing exactly where the market is moving</h4>
+          <p class="problem">The company could see its own sales, but not the market around them — whether the whole market was growing, and whether competitors were gaining ground.</p>
+          <p class="outcome">Industry data now becomes a monthly picture of market share, segment by segment, competitor by competitor. <b>The company knows where it's winning, where it's losing ground, and acts while the trend is still young.</b></p>
+          <div class="chips"><span>Power BI</span><span>Excel</span></div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="promise" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker reveal">What this means for your team</p>
+    <h2 class="reveal">Hire the outcomes, not the tools.</h2>
+    <p class="lede reveal">
+      The software matters less than what it does for you. Here's what teams
+      actually get when I join.
+    </p>
+    <div class="promises">
+      <div class="promise reveal">
+        <h3><span>—</span>Decisions get faster</h3>
+        <p>The information leaders need is ready before the meeting starts, so time goes into deciding, not into hunting for numbers.</p>
+      </div>
+      <div class="promise reveal">
+        <h3><span>—</span>Problems surface earlier</h3>
+        <p>Stuck stock, fading deals, rising absence — the expensive surprises show up while they're still small and fixable.</p>
+      </div>
+      <div class="promise reveal">
+        <h3><span>—</span>One version of the truth</h3>
+        <p>Everyone works from the same trusted figures, so meetings stop being debates about whose spreadsheet is right.</p>
+      </div>
+      <div class="promise reveal">
+        <h3><span>—</span>Hours handed back</h3>
+        <p>Reports that used to be assembled by hand every week now build themselves, and that time goes back into real work.</p>
+      </div>
+      <div class="promise reveal">
+        <h3><span>—</span>Anyone can read it</h3>
+        <p>I design for the busiest person in the room. If it takes a manual to understand, I haven't finished the job.</p>
+      </div>
+      <div class="promise reveal">
+        <h3><span>—</span>It keeps working</h3>
+        <p>What I build is made to grow with the business — next quarter's data drops in without anything breaking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker reveal">About</p>
+    <h2 class="reveal">The analyst behind the dashboards.</h2>
+    <div class="about-grid">
+      <div class="portrait reveal">
+        <img src="images/Tabitha Kavisu.jpeg" alt="Portrait of Tabitha Kavisu" />
+      </div>
+      <div class="about-copy reveal">
+        <p>
+          I studied <strong>Economics and Statistics</strong>, which taught me how numbers behave.
+          Working inside a real business taught me something more useful: numbers only matter
+          when they change what someone does on Monday morning.
+        </p>
+        <p>
+          I've spent my career close to the action — sales floors, workshops, warehouses,
+          HR offices — building the reporting that runs them. That's shaped how I work:
+          I'd rather deliver one clear answer a manager acts on than ten impressive
+          charts nobody opens twice.
+        </p>
+        <p>
+          My accounting training (CPA) means I treat every figure like it will be
+          audited — because trust in the numbers is the whole product.
+        </p>
+        <div class="about-facts">
+          <div class="fact"><b>Education</b><span>BSc Economics &amp; Statistics · CPA Part 1</span></div>
+          <div class="fact"><b>Toolkit</b><span>Power BI · Excel · SQL · Power Query · Power Automate · DAX</span></div>
+          <div class="fact"><b>Base</b><span>Nairobi, Kenya — open to remote and hybrid work</span></div>
+          <div class="fact"><b>Earlier work</b><span><a href="experience.html" style="color:var(--iris-soft)">Track record &amp; earlier projects →</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker reveal">Get in touch</p>
+    <h2 class="reveal">Have data that isn't earning its keep? <em>Let's change that.</em></h2>
+    <div class="contact-actions reveal">
+      <a class="btn primary" href="mailto:tabitha.kavisu@outlook.com">Email me</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/tabitha-kavisu-5a77b420b/">Connect on LinkedIn</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:tabitha.kavisu@outlook.com">tabitha.kavisu@outlook.com</a>
+      <a target="_blank" rel="noopener" href="https://github.com/MsKavisu">github.com/MsKavisu</a>
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/tabitha-kavisu-5a77b420b/">LinkedIn</a>
+      <span>Nairobi, Kenya</span>
+    </div>
+    <div class="foot-note">
+      <span>© Tabitha Kavisu</span>
+      <span>Dashboard work shown anonymised, with permission in mind.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged dashboard view"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /></div>
+
+<script>
+(function(){
+  // Reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+
+  // Lightbox for dashboard screenshots
+  var lb=document.getElementById('lightbox');
+  if(lb){
+    var lbi=lb.querySelector('img');
+    document.querySelectorAll('.viz.shot img').forEach(function(im){
+      im.addEventListener('click',function(){
+        lbi.src=im.src; lbi.alt=im.alt;
+        lb.classList.add('open');
+        document.body.style.overflow='hidden';
+      });
+    });
+    function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+    lb.addEventListener('click',closeLb);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+  }
+
+  /* ===== Hero canvas: ambient constellation + morphing triangle centerpiece =====
+     The triangles retell the brand story on loop:
+     scattered chaos -> ordered grid (structured data) -> lightbulb (the insight)
+     -> rising trend line (the story people act on).                              */
+  var cv=document.getElementById('stars');
+  if(!cv) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx=cv.getContext('2d'), pts=[], W, H, dpr=Math.min(window.devicePixelRatio||1,2);
+  var cap=document.getElementById('morphCaption');
+
+  var N=260, tris=[], targets=null, morphOn=false, S=0, mcx=0, mcy=0;
+  var PHASES=['chaos','grid','bulb','chart'];
+  var CAPTIONS=['Scattered numbers, no story','Organised into one truth','The lightbulb moment','A story people act on'];
+  var HOLD=2600, MORPH=1700, SEG=HOLD+MORPH, t0=null;
+  var mtOff=(function(){var m=/mt=(\d+)/.exec(location.hash);return m?+m[1]:0;})();
+  var COLORS=['#a78bff','#8052ff','#ffb829','#2bb5a0','#8b8b93'];
+
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function pickColor(){
+    var r=Math.random();
+    return r<.28?COLORS[0]:r<.54?COLORS[1]:r<.70?COLORS[2]:r<.86?COLORS[3]:COLORS[4];
+  }
+  function ease(u){return u<.5 ? 4*u*u*u : 1-Math.pow(-2*u+2,3)/2;}
+  function line(arr,x1,y1,x2,y2,n){
+    for(var j=0;j<n;j++){var u=n===1?0:j/(n-1);arr.push([x1+(x2-x1)*u,y1+(y2-y1)*u]);}
+  }
+  function pad(arr){
+    while(arr.length<N)arr.push(arr[arr.length%Math.max(1,arr.length-1)].slice());
+    return arr.slice(0,N);
+  }
+
+  function buildTargets(){
+    var t={},i;
+    // 1. chaos — scattered everywhere
+    var c=[];
+    for(i=0;i<N;i++)c.push([rnd(-S*.55,S*.55),rnd(-S*.55,S*.55)]);
+    t.chaos=c;
+    // 2. grid — a tidy 20x13 table
+    var g=[],cols=20,rows=13,gw=S*.92,gh=S*.62;
+    for(i=0;i<cols*rows;i++){
+      g.push([-gw/2+(i%cols)*(gw/(cols-1)), -gh/2+((i/cols)|0)*(gh/(rows-1))]);
+    }
+    t.grid=pad(g);
+    // 3. lightbulb — glass, neck, base, filament, rays
+    var b=[],R=S*.27,by=-S*.10;
+    for(i=0;i<148;i++){
+      var a=(115+i/147*310)*Math.PI/180;             // gap at the bottom for the neck
+      b.push([Math.cos(a)*R, by+Math.sin(a)*R]);
+    }
+    line(b,-R*.32,by+R*.88,-R*.32,by+R*.88+S*.13,14); // neck sides
+    line(b, R*.32,by+R*.88, R*.32,by+R*.88+S*.13,14);
+    line(b,-R*.30,by+R*.88+S*.16, R*.30,by+R*.88+S*.16,12); // base bars
+    line(b,-R*.22,by+R*.88+S*.21, R*.22,by+R*.88+S*.21,12);
+    line(b,-R*.30,by+R*.60,-R*.10,by+R*.10,10);       // filament zig-zag
+    line(b,-R*.10,by+R*.10, R*.10,by+R*.60,10);
+    line(b, R*.10,by+R*.60, R*.30,by+R*.10,10);
+    for(i=0;i<8;i++){                                  // rays of the "aha"
+      var ra=(-90+i*45)*Math.PI/180;
+      if(Math.abs(ra-Math.PI/2)<.1)continue;           // skip the ray through the neck
+      line(b,Math.cos(ra)*R*1.28,by+Math.sin(ra)*R*1.28,Math.cos(ra)*R*1.55,by+Math.sin(ra)*R*1.55,4);
+    }
+    t.bulb=pad(b);
+    // 4. chart — axes, rising trend line, arrowhead
+    var ch=[];
+    line(ch,-S*.46,S*.30, S*.46,S*.30,26);            // x axis
+    line(ch,-S*.46,S*.30,-S*.46,-S*.34,18);           // y axis
+    var P=[[-S*.40,S*.22],[-S*.16,-S*.02],[S*.02,S*.08],[S*.22,-S*.18],[S*.38,-S*.30]];
+    var lens=[],tot=0;
+    for(i=0;i<P.length-1;i++){
+      var dx=P[i+1][0]-P[i][0],dy=P[i+1][1]-P[i][1],L=Math.sqrt(dx*dx+dy*dy);
+      lens.push(L);tot+=L;
+    }
+    for(i=0;i<P.length-1;i++){
+      line(ch,P[i][0],P[i][1],P[i+1][0],P[i+1][1],Math.max(2,Math.round(186*lens[i]/tot)));
+    }
+    var tip=P[P.length-1],ang=Math.atan2(tip[1]-P[P.length-2][1],tip[0]-P[P.length-2][0]);
+    for(i=0;i<28;i++){                                 // arrowhead cluster
+      var d=rnd(0,S*.055),sp=rnd(-.42,.42);
+      ch.push([tip[0]+Math.cos(ang+sp)*d+Math.cos(ang)*S*.01,
+               tip[1]+Math.sin(ang+sp)*d+Math.sin(ang)*S*.01]);
+    }
+    t.chart=pad(ch);
+    targets=t;
+  }
+
+  function size(){
+    W=cv.offsetWidth; H=cv.offsetHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    // ambient constellation
+    var n=Math.min(110,Math.floor(W*H/16000));
+    pts=[];
+    for(var i=0;i<n;i++){
+      pts.push({x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+        r:Math.random()*1.6+.8});
+    }
+    // morph centerpiece lives in the space right of the text column
+    var avail=W-740;
+    morphOn=avail>=230&&H>=560;
+    if(morphOn){
+      S=Math.min(avail*.95,H*.52,470);
+      mcx=720+avail/2+10;
+      mcy=H*.5;
+      buildTargets();
+      if(tris.length!==N){
+        tris=[];
+        for(var k=0;k<N;k++){
+          tris.push({c:pickColor(),s:rnd(2.2,4.4),ro:rnd(0,6.28),rs:rnd(-.015,.015),
+                     ph:rnd(0,6.28),ph2:rnd(0,6.28)});
+        }
+      }
+      if(cap){cap.style.display='block';cap.style.width='320px';
+        cap.style.left=(mcx-160)+'px';cap.style.top=(mcy+S*.48+18)+'px';}
+    }else if(cap){cap.style.display='none';}
+  }
+
+  function tri(x,y,r,rot,col){
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+    ctx.fillStyle=col;
+    ctx.beginPath();
+    ctx.moveTo(0,-r);ctx.lineTo(r*.87,r*.5);ctx.lineTo(-r*.87,r*.5);
+    ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMorph(now){
+    if(!morphOn||!targets)return;
+    // rAF timestamps can sit slightly before a performance.now() reading taken
+    // moments earlier, so resync rather than let elapsed time go negative.
+    if(t0===null||now<t0)t0=now;
+    var t=now-t0+mtOff, idx, k, prev;
+    if(reduced){idx=3;k=1;prev=3;}                      // motion off: rest on the story
+    else{
+      idx=((Math.floor(t/SEG)%4)+4)%4;
+      var u=((t%SEG)+SEG)%SEG;
+      k=u<MORPH?ease(u/MORPH):1;
+      prev=(idx+3)%4;
+      if(cap){
+        var half=MORPH*.5, op, txt;
+        if(u<half){txt=CAPTIONS[prev];op=1-u/half;}
+        else if(u<MORPH){txt=CAPTIONS[idx];op=(u-half)/half;}
+        else{txt=CAPTIONS[idx];op=1;}
+        if(cap.textContent!==txt)cap.textContent=txt;
+        cap.style.opacity=op*.9;
+      }
+    }
+    var A=targets[PHASES[prev]], B=targets[PHASES[idx]];
+    var wob=PHASES[idx]==='chaos'?2.2+13*k:2.2;
+    if(PHASES[prev]==='chaos'&&k<1)wob=2.2+13*(1-k);
+    for(var i=0;i<N;i++){
+      var p=tris[i];
+      var x=A[i][0]+(B[i][0]-A[i][0])*k;
+      var y=A[i][1]+(B[i][1]-A[i][1])*k;
+      x+=Math.sin(now*.0011+p.ph)*wob;
+      y+=Math.cos(now*.0009+p.ph2)*wob;
+      var spin=p.ro+now*.001*p.rs*60+(k<1?k*3:0);
+      tri(mcx+x,mcy+y,p.s,spin,p.c);
+    }
+    if(reduced&&cap){cap.textContent=CAPTIONS[3];cap.style.opacity=.9;}
+  }
+
+  function draw(now){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<9000){
+          ctx.strokeStyle='rgba(128,82,255,'+(0.22*(1-d/9000))+')';
+          ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+        }
+      }
+      ctx.fillStyle='rgba(167,139,255,.75)';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+    }
+    drawMorph(now||performance.now());
+    if(!reduced) requestAnimationFrame(draw);
+  }
+  size(); requestAnimationFrame(draw);
+  window.addEventListener('resize',function(){size(); if(reduced) requestAnimationFrame(draw);});
+})();
+</script>
+
+</body>
 </html>
